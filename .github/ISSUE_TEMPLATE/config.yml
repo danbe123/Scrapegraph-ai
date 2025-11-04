@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://scrapegraph-ai.readthedocs.io/
+    about: Check our documentation for guides and API reference
+  - name: Discord Community
+    url: https://discord.gg/gkxQDAjfeX
+    about: Join our Discord server for questions and community support
+  - name: GitHub Discussions
+    url: https://github.com/ScrapeGraphAI/Scrapegraph-ai/discussions
+    about: Ask questions and discuss ideas with the community
+  - name: Security Issues
+    url: https://github.com/ScrapeGraphAI/Scrapegraph-ai/security/policy
+    about: Report security vulnerabilities privately

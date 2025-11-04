@@ -1,0 +1,175 @@
+name: Bug Report
+description: Report a bug or unexpected behavior
+title: "[Bug]: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug! Please fill out the form below to help us investigate and fix the issue.
+
+  - type: checkboxes
+    id: prerequisites
+    attributes:
+      label: Prerequisites
+      description: Please confirm the following before submitting
+      options:
+        - label: I have searched for existing issues to ensure this is not a duplicate
+          required: true
+        - label: I am using the latest version of ScrapeGraphAI
+          required: true
+        - label: I have read the documentation
+          required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug Description
+      description: A clear and concise description of what the bug is
+      placeholder: Tell us what you see!
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      description: Provide detailed steps to reproduce the issue
+      placeholder: |
+        1. Install ScrapeGraphAI with '...'
+        2. Create a graph with config '...'
+        3. Run the graph with '...'
+        4. See error
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+
+  - type: textarea
+    id: code
+    attributes:
+      label: Code Example
+      description: Please provide a minimal code example that reproduces the issue
+      render: python
+      placeholder: |
+        from scrapegraphai.graphs import SmartScraperGraph
+
+        config = {
+            "llm": {"model": "ollama/llama3.2"},
+        }
+
+        graph = SmartScraperGraph(
+            prompt="Extract data",
+            source="https://example.com",
+            config=config
+        )
+
+        result = graph.run()
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: What did you expect to happen?
+      placeholder: I expected the scraper to return...
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual Behavior
+      description: What actually happened?
+      placeholder: Instead, I got...
+    validations:
+      required: true
+
+  - type: textarea
+    id: error
+    attributes:
+      label: Error Message / Stack Trace
+      description: If applicable, provide the full error message and stack trace
+      render: shell
+      placeholder: Paste your error message here
+
+  - type: input
+    id: version
+    attributes:
+      label: ScrapeGraphAI Version
+      description: What version of ScrapeGraphAI are you using?
+      placeholder: "1.43.0"
+    validations:
+      required: true
+
+  - type: input
+    id: python-version
+    attributes:
+      label: Python Version
+      description: What version of Python are you using?
+      placeholder: "3.10.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      description: What operating system are you using?
+      options:
+        - Windows
+        - macOS
+        - Linux
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: llm-provider
+    attributes:
+      label: LLM Provider
+      description: Which LLM provider are you using?
+      options:
+        - OpenAI
+        - Ollama
+        - Groq
+        - Azure
+        - Gemini
+        - Anthropic
+        - Hugging Face
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment Details
+      description: Any additional environment details (dependencies, docker, etc.)
+      placeholder: |
+        - Playwright version: 1.43.0
+        - Using Docker: Yes/No
+        - Other relevant info
+      value: |
+        - Playwright version:
+        - Using Docker:
+        - Other:
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional Context
+      description: Add any other context about the problem here (screenshots, logs, etc.)
+      placeholder: Any additional information that might help us understand the issue
+
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: Contribution
+      description: Would you like to contribute a fix for this bug?
+      options:
+        - label: I am willing to submit a PR to fix this bug
+          required: false
